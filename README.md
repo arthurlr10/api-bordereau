@@ -146,6 +146,15 @@ npm run process:local
 open samples/vinted-go-preview.pdf
 ```
 
+### Chronopost
+
+A4 portrait Shop2Shop / Chrono Relais — étiquette en bas de page, `rotation: 90` :
+
+```bash
+node scripts/preview.js samples/chronopost.pdf chronopost "TEST CALIBRATION"
+open samples/chronopost-preview.pdf
+```
+
 ### Colissimo
 
 A4 paysage (pdf-lib) — zone découpable à gauche (bordure + `DEPOT PRIO`) :

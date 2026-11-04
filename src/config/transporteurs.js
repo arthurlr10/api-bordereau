@@ -34,8 +34,9 @@ export const transporteurs = {
     },
   },
   chronopost: {
-    // A4 paysage — étiquette moitié droite, calibré (~346×488 pt)
-    crop: { left: 0.59, bottom: 0.13, right: 1, top: 0.95 },
+    // A4 portrait Shop2Shop / Chrono Relais — bas de page sans marge ciseaux, rot 90°
+    crop: { left: 0, bottom: 0.01, right: 1, top: 0.42 },
+    rotation: 90,
     texte: { x: 8, y: 3, size: 9 },
   },
   colissimo: {

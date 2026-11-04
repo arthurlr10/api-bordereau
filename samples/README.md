@@ -3,7 +3,7 @@
 Dépose ici tes bordereaux PDF (non versionnés) :
 
 - `vinted-go.pdf` — calibré
-- `chronopost.pdf` — calibré
+- `chronopost.pdf` — calibré (A4 portrait Shop2Shop / Relais, moitié basse + rot 90°)
 - `mondial-relay-native.pdf` — Mondial Relay officiel (Creator `MondialRelay`)
 - `mondial-relay-fpdf.pdf` — Mondial Relay raster / FPDF
 - `mondial-relay-pdflib.pdf` — Mondial Relay compact (pdf-lib)
