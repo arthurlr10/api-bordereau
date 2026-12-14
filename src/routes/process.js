@@ -14,8 +14,14 @@ router.post('/', async (req, res, next) => {
     const { article, variant } = req.body;
     let { transporteur } = req.body;
 
-    // Transporteur absent ou "auto" : détection depuis le contenu du PDF
-    if (transporteur == null || String(transporteur).trim() === '' || transporteur === 'auto') {
+    if (!transporteur || typeof transporteur !== 'string') {
+      return res.status(400).json({
+        error: `Champ "transporteur" requis : ${TRANSPORTEURS_VALIDES.join(', ')} ou auto`,
+      });
+    }
+
+    // "auto" : détection depuis le contenu du PDF
+    if (transporteur.trim() === 'auto') {
       const detected = await detectTransporteur(req.file.buffer);
       if (!detected.transporteur) {
         return res.status(422).json({

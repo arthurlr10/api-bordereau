@@ -36,7 +36,7 @@ Traite un bordereau PDF : crop selon le transporteur, puis ajout du nom de l'art
 | Champ | Type | Description |
 |-------|------|-------------|
 | `pdf` | fichier | PDF binaire (`multipart/form-data`) |
-| `transporteur` | string | Optionnel : `vinted-go`, `mondial-relay`, `chronopost`, `colissimo`. Absent ou `auto` → détection depuis le PDF |
+| `transporteur` | string | `vinted-go`, `mondial-relay`, `chronopost`, `colissimo`, ou `auto` pour le détecter depuis le PDF |
 | `article` | string | Nom de l'article vendu |
 | `variant` | string | Optionnel, **mondial-relay** uniquement : `native`, `fpdf`, `pdflib` (sinon détection auto) |
 
@@ -45,9 +45,10 @@ Réponse : PDF binaire (`Content-Type: application/pdf`).
 La réponse inclut toujours l’en-tête `X-Transporteur` (transporteur utilisé). En détection auto, `X-Transporteur-Detection` vaut `texte` (nom trouvé dans le texte du PDF) ou `metadonnees` (générateur Mondial Relay / FPDF). Si rien n’est reconnu : `422`, il faut alors préciser `transporteur`.
 
 ```bash
-# Sans transporteur : détecté depuis le PDF
+# transporteur=auto : détecté depuis le PDF
 curl -X POST http://localhost:3001/process \
   -F "pdf=@bordereau.pdf" \
+  -F "transporteur=auto" \
   -F "article=Jean Levi's 32" \
   -D - -o sortie.pdf | grep -i X-Transporteur
 ```
