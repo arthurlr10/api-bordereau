@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { TRANSPORTEURS_VALIDES } from '../config/transporteurs.js';
 import { processPdf } from '../services/processPdf.js';
+import { detectTransporteur } from '../services/detectTransporteur.js';
 
 const router = Router();
 
@@ -10,13 +11,22 @@ router.post('/', async (req, res, next) => {
       return res.status(400).json({ error: 'Champ "pdf" requis (fichier multipart)' });
     }
 
-    const { transporteur, article, variant } = req.body;
+    const { article, variant } = req.body;
+    let { transporteur } = req.body;
 
-    if (!transporteur || typeof transporteur !== 'string') {
-      return res.status(400).json({ error: 'Champ "transporteur" requis' });
+    // Transporteur absent ou "auto" : détection depuis le contenu du PDF
+    if (transporteur == null || String(transporteur).trim() === '' || transporteur === 'auto') {
+      const detected = await detectTransporteur(req.file.buffer);
+      if (!detected.transporteur) {
+        return res.status(422).json({
+          error: `Transporteur non détecté dans le PDF. Précise le champ "transporteur" : ${TRANSPORTEURS_VALIDES.join(', ')}`,
+        });
+      }
+      transporteur = detected.transporteur;
+      res.set('X-Transporteur-Detection', detected.source);
     }
 
-    if (!TRANSPORTEURS_VALIDES.includes(transporteur)) {
+    if (typeof transporteur !== 'string' || !TRANSPORTEURS_VALIDES.includes(transporteur)) {
       return res.status(400).json({
         error: `Transporteur invalide. Valeurs acceptées : ${TRANSPORTEURS_VALIDES.join(', ')}`,
       });
@@ -33,6 +43,7 @@ router.post('/', async (req, res, next) => {
       variant: variantOpt,
     });
 
+    res.set('X-Transporteur', transporteur);
     if (result.mondialVariant) {
       res.set('X-Mondial-Relay-Variant', result.mondialVariant);
     }
